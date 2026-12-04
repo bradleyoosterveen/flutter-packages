@@ -258,7 +258,11 @@ class _FlintUiButtonState extends State<FlintUiButton> {
                               ),
                               child: FlintUiIcon.loaderCircle()
                                   .animate(
-                                    onPlay: (controller) => controller.repeat(),
+                                    key: ValueKey(widget.isLoading),
+                                    autoPlay: true,
+                                    onPlay: (controller) {
+                                      if (widget.isLoading) controller.repeat();
+                                    },
                                   )
                                   .rotate(
                                     duration: Duration(milliseconds: 900),
