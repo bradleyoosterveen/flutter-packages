@@ -17,30 +17,22 @@ class DefaultFlintUiScaffoldStyle extends InheritedWidget {
   bool updateShouldNotify(covariant DefaultFlintUiScaffoldStyle oldWidget) => !(style == oldWidget.style);
 }
 
-class FlintUiScaffoldStyle {
-  final FlintUiColor backgroundColor;
-  final FlintUiColor floatingHeaderBackgroundColor;
-  final double horizontalInset;
-
-  const FlintUiScaffoldStyle({
-    required this.backgroundColor,
-    required this.floatingHeaderBackgroundColor,
-    required this.horizontalInset,
-  });
-
+class FlintUiScaffoldStyle({
+  required final FlintUiColor backgroundColor,
+  required final FlintUiColor overlayBackgroundColor,
+  required final double bodyBorderRadius,
+}) {
   FlintUiScaffoldStyle copyWith({
     FlintUiColor? backgroundColor,
-    FlintUiColor? floatingHeaderBackgroundColor,
-    double? horizontalInset,
+    FlintUiColor? overlayBackgroundColor,
+    double? bodyBorderRadius,
   }) => FlintUiScaffoldStyle(
     backgroundColor: backgroundColor ?? this.backgroundColor,
-    floatingHeaderBackgroundColor: floatingHeaderBackgroundColor ?? this.floatingHeaderBackgroundColor,
-    horizontalInset: horizontalInset ?? this.horizontalInset,
+    overlayBackgroundColor: overlayBackgroundColor ?? this.overlayBackgroundColor,
+    bodyBorderRadius: bodyBorderRadius ?? this.bodyBorderRadius,
   );
 }
 
-class FlintUiScaffoldStyles {
-  final FlintUiScaffoldStyle primary;
-
-  const FlintUiScaffoldStyles({required this.primary});
-}
+class FlintUiScaffoldStyles({
+  required final FlintUiScaffoldStyle primary,
+});

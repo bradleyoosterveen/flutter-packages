@@ -7,15 +7,12 @@ class FlintUiActionBar extends StatelessWidget {
   final List<Widget> actions;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    child: Padding(
-      padding: EdgeInsets.all(context.themeData.spacing.xs),
-      child: FlintUiFlex.column(
-        divider: FlintUiGap.column(context.themeData.spacing.sm),
-        mainAxisSize: .min,
-        children: actions,
-      ),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.all(context.themeData.spacing.xs),
+    child: FlintUiFlex.column(
+      divider: FlintUiGap.column(context.themeData.spacing.sm),
+      mainAxisSize: .min,
+      children: actions,
     ),
   );
 }

@@ -31,9 +31,8 @@ class _HomeScreenState extends State<HomeScreen> {
       style: context.themeData.cardStyles.outline,
       child: FlintUiScaffold(
         header: FlintUiAppBar(titleText: 'Home'),
-        body: FlintUiFlex.column(
-          crossAxisAlignment: .stretch,
-          divider: FlintUiGap.column(context.themeData.spacing.sm),
+        body: ListView(
+          padding: FlintUiScaffoldPage.buildPadding(context),
           children: [
             FlintUiCard(
               child: FlintUiText('Alert'),
@@ -67,43 +66,29 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FlintUiText('ListItem'),
               onPressed: () => ListItemScreen.push(context),
             ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - Only a body, implemented as a column with 40 items for scrolling.'),
-              onPressed: () => ScaffoldScreen.push(context, .a),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - Only a body, aligned to the center with one small piece of text.'),
-              onPressed: () => ScaffoldScreen.push(context, .b),
-            ),
-            FlintUiCard(
-              child: FlintUiText(
-                'Scaffold - A body and a header, aligned to the center with one small piece of text.',
-              ),
-              onPressed: () => ScaffoldScreen.push(context, .c),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - Only a body, aligned to the top with one small piece of text.'),
-              onPressed: () => ScaffoldScreen.push(context, .d),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - A header, body with 4 (non scrolling) items and footer'),
-              onPressed: () => ScaffoldScreen.push(context, .e),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - A header, body with 20 (scrolling) items and footer'),
-              onPressed: () => ScaffoldScreen.push(context, .f),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - A header, body with 20 (scrolling) items (in a grid) and footer'),
-              onPressed: () => ScaffoldScreen.push(context, .g),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - A header, body with 2 + 1 non-items with fill remaining and footer'),
-              onPressed: () => ScaffoldScreen.push(context, .h),
-            ),
-            FlintUiCard(
-              child: FlintUiText('Scaffold - With background widget (Placeholder)'),
-              onPressed: () => ScaffoldScreen.push(context, .i),
+            FlintUiCardGroup(
+              cards: [
+                FlintUiCard(
+                  child: FlintUiText('Scaffold - Centered body'),
+                  onPressed: () => ScaffoldScreen.push(context, .a),
+                ),
+                FlintUiCard(
+                  child: FlintUiText('Scaffold - Centered with header and footer'),
+                  onPressed: () => ScaffoldScreen.push(context, .b),
+                ),
+                FlintUiCard(
+                  child: FlintUiText('Scaffold - Centered list with header and footer and few items'),
+                  onPressed: () => ScaffoldScreen.push(context, .c),
+                ),
+                FlintUiCard(
+                  child: FlintUiText('Scaffold - Centered list with header and footer and high number of items'),
+                  onPressed: () => ScaffoldScreen.push(context, .d),
+                ),
+                FlintUiCard(
+                  child: FlintUiText('Scaffold - Nested'),
+                  onPressed: () => ScaffoldScreen.push(context, .e),
+                ),
+              ],
             ),
             FlintUiCard(
               child: FlintUiText('Text'),
@@ -113,8 +98,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FlintUiText('UrlPreview'),
               onPressed: () => UrlPreviewScreen.push(context),
             ),
-          ],
+          ].separated(FlintUiGap.column(context.themeData.spacing.sm)),
         ),
+        footer: Center(),
       ),
     ),
   );

@@ -63,11 +63,8 @@ class FlintUiBottomNavigationBar extends StatelessWidget {
       horizontal: context.themeData.spacing.xs,
       vertical: context.themeData.spacing.xs,
     ),
-    child: SafeArea(
-      top: false,
-      child: FlintUiFlex.row(
-        children: items.map((item) => Expanded(child: item)).toList(),
-      ),
+    child: FlintUiFlex.row(
+      children: items.map((item) => Expanded(child: item)).toList(),
     ),
   );
 }

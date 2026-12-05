@@ -7,6 +7,7 @@ export 'src/alert_overlay.dart';
 export 'src/app.dart';
 export 'src/app_bar.dart';
 export 'src/extensions/build_context_extensions.dart';
+export 'src/extensions/list_extensions.dart';
 export 'src/flex.dart';
 export 'src/gap.dart';
 export 'src/informational_layout.dart';

@@ -1,3 +1,4 @@
+import 'package:flint_ui/flint_ui.dart';
 import 'package:flutter/widgets.dart';
 
 class DefaultFlintUiFlexDivider extends InheritedWidget {
@@ -93,14 +94,7 @@ class FlintUiFlex extends StatelessWidget {
       verticalDirection: verticalDirection,
       textBaseline: textBaseline,
       direction: direction,
-      children: children
-          .expand(
-            (child) => [
-              child,
-              if (divider != null && child != children.last) divider,
-            ],
-          )
-          .toList(),
+      children: divider == null ? children : children.separated(divider),
     );
   }
 }

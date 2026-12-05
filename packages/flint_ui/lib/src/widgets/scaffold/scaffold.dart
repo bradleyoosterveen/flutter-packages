@@ -3,7 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 part 'scaffold.style.dart';
 
-class FlintUiScaffold extends StatefulWidget {
+class FlintUiScaffoldOptions({
+  final bool scrollable = false,
+  final bool nested = false,
+});
+
+class FlintUiScaffold extends StatelessWidget {
   static FlintUiScaffoldStyle _defaultStyleBuilder(FlintUiScaffoldStyle style) => style;
 
   const FlintUiScaffold({
@@ -12,7 +17,7 @@ class FlintUiScaffold extends StatefulWidget {
     this.footer,
     this.background,
     this.style = _defaultStyleBuilder,
-    this.bodyFillRemaining = true,
+    this.options,
     super.key,
   });
 
@@ -21,110 +26,98 @@ class FlintUiScaffold extends StatefulWidget {
   final Widget? footer;
   final Widget? background;
   final FlintUiScaffoldStyle Function(FlintUiScaffoldStyle style) style;
-  final bool bodyFillRemaining;
+  final FlintUiScaffoldOptions? options;
 
-  @override
-  State<FlintUiScaffold> createState() => _FlintUiScaffoldState();
-}
+  FlintUiScaffoldOptions get _options => options ?? FlintUiScaffoldOptions();
 
-class _FlintUiScaffoldState extends State<FlintUiScaffold> {
   @override
   Widget build(BuildContext context) {
-    final header = widget.header;
-    final body = widget.body;
-    final footer = widget.footer;
+    final headerWidget = header;
+    final bodyWidget = body;
+    final footerWidget = footer;
+    final backgroundWidget = background;
 
-    final resolvedStyle = widget.style(DefaultFlintUiScaffoldStyle.of(context));
-
-    final background = widget.background;
+    final resolvedStyle = style(DefaultFlintUiScaffoldStyle.of(context));
 
     return Scaffold(
-      backgroundColor: resolvedStyle.backgroundColor.color,
+      backgroundColor: resolvedStyle.overlayBackgroundColor.color,
       resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          if (background != null) ...[
-            Positioned.fill(child: background),
-          ],
-          Positioned.fill(
-            child: FlintUiFlex.column(
-              crossAxisAlignment: .stretch,
-              mainAxisSize: .max,
-              children: [
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) => SingleChildScrollView(
-                      clipBehavior: .none,
-                      child: _maybeFillRemaining(
-                        constraints: constraints,
-                        child: Column(
-                          mainAxisSize: .max,
-                          children: [
-                            if (header != null) ...[
-                              _header(header, resolvedStyle),
-                            ],
-                            _maybeExpanded(child: body),
-                          ],
+      body: ClipPath(
+        child: Stack(
+          children: [
+            if (backgroundWidget != null) ...[
+              Positioned.fill(child: backgroundWidget),
+            ],
+            Positioned.fill(
+              child: FlintUiFlex.column(
+                crossAxisAlignment: .stretch,
+                mainAxisSize: .max,
+                children: [
+                  if (headerWidget != null) ...[
+                    Visibility.maintain(
+                      visible: false,
+                      child: _buildEndCap(child: headerWidget, isTop: true, resolvedStyle: resolvedStyle),
+                    ),
+                  ],
+                  Expanded(
+                    child: Container(
+                      clipBehavior: .antiAlias,
+                      decoration: BoxDecoration(
+                        color: resolvedStyle.backgroundColor.color,
+                        borderRadius: BorderRadius.circular(
+                          resolvedStyle.bodyBorderRadius,
                         ),
                       ),
+                      child: switch (_options.scrollable) {
+                        true => SingleChildScrollView(
+                          clipBehavior: .none,
+                          child: bodyWidget,
+                        ),
+                        false => bodyWidget,
+                      },
                     ),
                   ),
-                ),
-                if (footer != null) ...[
-                  Visibility.maintain(
-                    visible: false,
-                    child: _footer(footer, resolvedStyle),
-                  ),
+                  if (footerWidget != null) ...[
+                    Visibility.maintain(
+                      visible: false,
+                      child: _buildEndCap(child: footerWidget, isTop: false, resolvedStyle: resolvedStyle),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          if (footer != null) ...[
-            Align(
-              alignment: .bottomCenter,
-              child: _footer(footer, resolvedStyle),
-            ),
+            if (headerWidget != null) ...[
+              Align(
+                alignment: .topCenter,
+                child: _buildEndCap(child: headerWidget, isTop: true, resolvedStyle: resolvedStyle),
+              ),
+            ],
+            if (footerWidget != null) ...[
+              Align(
+                alignment: .bottomCenter,
+                child: _buildEndCap(child: footerWidget, isTop: false, resolvedStyle: resolvedStyle),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
 
-  Widget _maybeExpanded({required Widget child}) => widget.bodyFillRemaining ? Expanded(child: child) : child;
+  Widget _buildEndCap({
+    required Widget child,
+    required bool isTop,
+    required FlintUiScaffoldStyle resolvedStyle,
+  }) {
+    final content = Column(mainAxisSize: .min, children: [child]);
 
-  Widget _maybeFillRemaining({required Widget child, required BoxConstraints constraints}) => widget.bodyFillRemaining
-      ? IntrinsicHeight(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: constraints.minHeight,
-            ),
-            child: child,
-          ),
-        )
-      : child;
-
-  Widget _footer(Widget footer, FlintUiScaffoldStyle resolvedStyle) => Stack(
-    children: [
-      Positioned.fill(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: .topCenter,
-              end: .bottomCenter,
-              colors: [
-                resolvedStyle.backgroundColor.color.withAlpha(0),
-                resolvedStyle.backgroundColor.color,
-                resolvedStyle.backgroundColor.color,
-                resolvedStyle.backgroundColor.color,
-              ],
-              tileMode: .mirror,
-            ),
-          ),
-        ),
-      ),
-      Column(mainAxisSize: .min, children: [footer]),
-    ],
-  );
-
-  Widget _header(Widget header, FlintUiScaffoldStyle resolvedStyle) => header;
+    if (!_options.nested) {
+      return SafeArea(
+        top: isTop,
+        bottom: !isTop,
+        child: content,
+      );
+    }
+    return content;
+  }
 }

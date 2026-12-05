@@ -60,8 +60,8 @@ extension LightTheme on FlintUiThemeData {
       scaffoldStyles: FlintUiScaffoldStyles(
         primary: FlintUiScaffoldStyle(
           backgroundColor: FlintUiColors.white.shade50,
-          floatingHeaderBackgroundColor: FlintUiColors.white,
-          horizontalInset: FlintUiThemeData._spacing.sm,
+          overlayBackgroundColor: FlintUiColors.white,
+          bodyBorderRadius: FlintUiThemeData._baseCardBorderRadius,
         ),
       ),
       textStyles: FlintUiThemeData._coloredTextStyles(

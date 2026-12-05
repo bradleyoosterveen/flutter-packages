@@ -7,10 +7,6 @@ enum ScaffoldScreenVariant {
   c,
   d,
   e,
-  f,
-  g,
-  h,
-  i,
 }
 
 class ScaffoldScreen extends StatelessWidget {
@@ -28,137 +24,130 @@ class ScaffoldScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => switch (variant) {
     .a => FlintUiScaffold(
-      body: FlintUiCardGroup(
-        cards: _listItems(context, 20),
+      body: Center(
+        child: FlintUiText(
+          'FlintUi',
+          style: (_) => context.themeData.textStyles.displayLarge,
+        ),
       ),
     ),
     .b => FlintUiScaffold(
-      bodyFillRemaining: true,
-      body: Center(child: FlintUiText('Center aligned')),
-    ),
-    .c => FlintUiScaffold(
       header: _header(context),
-      bodyFillRemaining: true,
-      body: Center(child: FlintUiText('Center aligned')),
+      body: Center(
+        child: FlintUiText(
+          'FlintUi',
+          style: (_) => context.themeData.textStyles.displayLarge,
+        ),
+      ),
+      footer: _footer(context),
     ),
-    .d => FlintUiScaffold(
-      body: FlintUiText('Top aligned'),
-    ),
+    .c => _centeredListWithHeaderAndFooter(4),
+    .d => _centeredListWithHeaderAndFooter(128),
     .e => FlintUiScaffold(
       header: _header(context),
-      body: FlintUiCardGroup(
-        cards: _listItems(context, 4),
+      body: FlintUiScaffold(
+        options: FlintUiScaffoldOptions(
+          nested: true,
+        ),
+        body: Center(
+          child: Center(child: _listViewBuilder(128)),
+        ),
+        footer: FlintUiActionBar(
+          actions: [
+            FlintUiButton(
+              child: FlintUiText('Continue'),
+            ),
+          ],
+        ),
       ),
-      footer: _footer,
-    ),
-    .f => FlintUiScaffold(
-      header: _header(context),
-      body: FlintUiCardGroup(
-        cards: _listItems(context, 20),
-      ),
-      footer: _footer,
-    ),
-    .g => FlintUiScaffold(
-      header: _header(context),
-      bodyFillRemaining: false,
-      body: GridView.count(
-        padding: .zero,
-        shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
-        crossAxisCount: 3,
-        crossAxisSpacing: context.themeData.spacing.xs,
-        mainAxisSpacing: context.themeData.spacing.xs,
-        children: _listItems(context, 20),
-      ),
-      footer: _footer,
-    ),
-    .h => FlintUiScaffold(
-      header: _header(context),
-      bodyFillRemaining: true,
-      body: FlintUiFlex.column(
-        divider: FlintUiGap.column(context.themeData.spacing.md),
-        crossAxisAlignment: .stretch,
-        children: [
-          FlintUiCardGroup(
-            cards: _listItems(context, 2),
-          ),
-          Spacer(),
-          FlintUiCardGroup(
-            cards: _listItems(context, 1),
-          ),
-        ],
-      ),
-      footer: _footer,
-    ),
-    .i => FlintUiScaffold(
-      header: _header(context),
-      body: FlintUiCardGroup(cards: _listItems(context, 4)),
-      background: Placeholder(),
-      footer: _footer,
+      footer: _footer(context),
     ),
   };
+
+  Widget _centeredListWithHeaderAndFooter(int length) => Builder(
+    builder: (context) => FlintUiScaffold(
+      options: FlintUiScaffoldOptions(
+        scrollable: false,
+      ),
+      header: _header(context),
+      body: Center(child: _listViewBuilder(length)),
+      footer: _footer(context),
+    ),
+  );
 
   List<Widget> _listItems(BuildContext context, int length) => List.generate(
     length,
     (i) => FlintUiCard(child: FlintUiText("Item #${i + 1}")),
   );
 
+  Widget _listViewBuilder(int length) => Builder(
+    builder: (context) {
+      final items = _listItems(context, length).separated(
+        FlintUiGap.column(context.themeData.spacing.sm),
+      );
+
+      return ListView.builder(
+        padding: FlintUiScaffoldPage.buildPadding(context),
+        itemCount: items.length,
+        itemBuilder: (context, i) => items[i],
+      );
+    },
+  );
+
   Widget _header(BuildContext context) => FlintUiAppBar(
-    titleText: 'UiScaffold',
+    titleText: 'FlintUiScaffold',
     onGoBack: Navigator.of(context).pop,
   );
 
-  Widget get _footer => Builder(
+  Widget _footer(BuildContext context) => Builder(
     builder: (context) {
       var index = 0;
 
       return StatefulBuilder(
-        builder: (context, setState) {
-          return FlintUiBottomNavigationBar(
-            items: [
-              FlintUiBottomNavigationBarItem(
-                isActive: index == 0,
-                onPressed: () => setState(() => index = 0),
-                child: FlintUiFlex.column(
-                  children: [
-                    FlintUiIcon.house(),
-                    FlintUiText('Home'),
-                  ],
-                ),
+        builder: (context, setState) => FlintUiBottomNavigationBar(
+          items: [
+            FlintUiBottomNavigationBarItem(
+              isActive: index == 0,
+              onPressed: () => setState(() => index = 0),
+              child: FlintUiFlex.column(
+                children: [
+                  FlintUiIcon.house(),
+                  FlintUiText('Home'),
+                ],
               ),
-              FlintUiBottomNavigationBarItem(
-                isActive: index == 1,
-                onPressed: () => setState(() => index = 1),
-                child: FlintUiFlex.column(
-                  children: [
-                    FlintUiIcon.library(),
-                    FlintUiText('Library'),
-                  ],
-                ),
+            ),
+            FlintUiBottomNavigationBarItem(
+              isActive: index == 1,
+              onPressed: () => setState(() => index = 1),
+              child: FlintUiFlex.column(
+                children: [
+                  FlintUiIcon.library(),
+                  FlintUiText('Library'),
+                ],
               ),
-              FlintUiBottomNavigationBarItem(
-                isActive: index == 2,
-                onPressed: () => setState(() => index = 2),
-                child: FlintUiFlex.column(
-                  children: [
-                    FlintUiIcon.search(),
-                    FlintUiText('Search'),
-                  ],
-                ),
+            ),
+            FlintUiBottomNavigationBarItem(
+              isActive: index == 2,
+              onPressed: () => setState(() => index = 2),
+              child: FlintUiFlex.column(
+                children: [
+                  FlintUiIcon.search(),
+                  FlintUiText('Search'),
+                ],
               ),
-              FlintUiBottomNavigationBarItem(
-                isActive: index == 3,
-                onPressed: () => setState(() => index = 3),
-                child: FlintUiFlex.column(
-                  children: [
-                    FlintUiIcon.user(),
-                    FlintUiText('Profile'),
-                  ],
-                ),
+            ),
+            FlintUiBottomNavigationBarItem(
+              isActive: index == 3,
+              onPressed: () => setState(() => index = 3),
+              child: FlintUiFlex.column(
+                children: [
+                  FlintUiIcon.user(),
+                  FlintUiText('Profile'),
+                ],
               ),
-            ],
-          );
-        },
+            ),
+          ],
+        ),
       );
     },
   );

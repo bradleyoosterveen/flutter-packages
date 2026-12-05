@@ -60,8 +60,8 @@ extension DarkTheme on FlintUiThemeData {
       scaffoldStyles: FlintUiScaffoldStyles(
         primary: FlintUiScaffoldStyle(
           backgroundColor: FlintUiColors.black.shade950,
-          floatingHeaderBackgroundColor: FlintUiColors.black,
-          horizontalInset: FlintUiThemeData._spacing.sm,
+          overlayBackgroundColor: FlintUiColors.black,
+          bodyBorderRadius: FlintUiThemeData._baseCardBorderRadius,
         ),
       ),
       textStyles: FlintUiThemeData._coloredTextStyles(
