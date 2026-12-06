@@ -156,7 +156,7 @@ class FlintUiThemeData with Diagnosticable {
       builders: {.android: FadeForwardsPageTransitionsBuilder()},
     ),
     colorScheme: ColorScheme.dark(
-      surface: scaffoldStyles.primary.backgroundColor.color,
+      surface: scaffoldStyles.primary.overlayBackgroundColor.color,
       primary: textStyles.bodyMedium.color.color,
     ),
   );
