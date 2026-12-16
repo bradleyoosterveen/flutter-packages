@@ -1,7 +1,7 @@
 name: flint_ui
 resolution: workspace
-version: 0.5.1
-publish_to: 'none'
+version: 0.6.0
+publish_to: none
 environment:
   sdk: ^3.13.0
 dependencies:
