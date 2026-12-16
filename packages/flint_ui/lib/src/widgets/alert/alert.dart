@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:flutter/widgets.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 part 'alert.style.dart';
 
@@ -73,7 +74,7 @@ class FlintUiAlert extends StatelessWidget {
                     ],
                   ),
                 ),
-                FlintUiIcon.x(),
+                FlintUiIcon(PhosphorIcons.x()),
               ],
             ),
           ),

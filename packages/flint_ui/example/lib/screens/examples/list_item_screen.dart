@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class ListItemScreen extends StatelessWidget {
   const ListItemScreen({super.key});
@@ -29,29 +30,29 @@ class ListItemScreen extends StatelessWidget {
         ),
         FlintUiCard(
           child: FlintUiListItem(
-            prefix: FlintUiIcon.circleInfo(),
+            prefix: FlintUiIcon(PhosphorIcons.caretRight()),
             title: FlintUiText('List Item with Prefix'),
           ),
         ),
         FlintUiCard(
           child: FlintUiListItem(
             title: FlintUiText('List Item with Suffix'),
-            suffix: FlintUiIcon.chevronRight(),
+            suffix: FlintUiIcon(PhosphorIcons.caretRight()),
           ),
         ),
         FlintUiCard(
           child: FlintUiListItem(
-            prefix: FlintUiIcon.user(),
+            prefix: FlintUiIcon(PhosphorIcons.user()),
             title: FlintUiText('List Item with Prefix and Suffix'),
-            suffix: FlintUiIcon.settings(),
+            suffix: FlintUiIcon(PhosphorIcons.gear()),
           ),
         ),
         FlintUiCard(
           child: FlintUiListItem(
-            prefix: FlintUiIcon.circleInfo(),
+            prefix: FlintUiIcon(PhosphorIcons.dot()),
             title: FlintUiText('Complete List Item'),
             subtitle: FlintUiText('This has all properties set'),
-            suffix: FlintUiIcon.chevronRight(),
+            suffix: FlintUiIcon(PhosphorIcons.caretRight()),
           ),
         ),
         FlintUiCard(
@@ -59,20 +60,20 @@ class ListItemScreen extends StatelessWidget {
             divider: FlintUiGap.column(context.themeData.spacing.xs),
             children: [
               FlintUiListItem(
-                prefix: FlintUiIcon.user(),
+                prefix: FlintUiIcon(PhosphorIcons.dot()),
                 title: FlintUiText('Item 1'),
-                suffix: FlintUiIcon.chevronRight(),
+                suffix: FlintUiIcon(PhosphorIcons.caretRight()),
               ),
               FlintUiListItem(
-                prefix: FlintUiIcon.circleInfo(),
+                prefix: FlintUiIcon(PhosphorIcons.dot()),
                 title: FlintUiText('Item 2'),
                 subtitle: FlintUiText('Additional info'),
-                suffix: FlintUiIcon.chevronRight(),
+                suffix: FlintUiIcon(PhosphorIcons.caretRight()),
               ),
               FlintUiListItem(
-                prefix: FlintUiIcon.settings(),
+                prefix: FlintUiIcon(PhosphorIcons.dot()),
                 title: FlintUiText('Item 3'),
-                suffix: FlintUiIcon.chevronRight(),
+                suffix: FlintUiIcon(PhosphorIcons.caretRight()),
               ),
             ],
           ),

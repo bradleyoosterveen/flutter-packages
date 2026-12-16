@@ -1,6 +1,7 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 part 'button.style.dart';
 
@@ -256,7 +257,7 @@ class _FlintUiButtonState extends State<FlintUiButton> {
                               size: Size.fromRadius(
                                 defaultTextStyle.fontSize / 2,
                               ),
-                              child: FlintUiIcon.loaderCircle()
+                              child: FlintUiIcon(PhosphorIcons.spinnerGap())
                                   .animate(
                                     key: ValueKey(widget.isLoading),
                                     autoPlay: true,

@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class FieldScreen extends StatelessWidget {
   const FieldScreen({super.key});
@@ -29,13 +30,15 @@ class FieldScreen extends StatelessWidget {
             size: .small,
             style: (_) => context.themeData.buttonStyles.ghost,
             onPressed: () {},
-            child: FlintUiIcon.clipboardPaste(),
+            child: FlintUiIcon(
+              PhosphorIcons.copy(),
+            ),
           ),
         ),
         FlintUiField.text(
           placeholderText: 'Field (text with prefix and changed style)',
           style: (style) => style.copyWith(borderRadius: 99),
-          suffix: FlintUiIcon.search(),
+          suffix: FlintUiIcon(PhosphorIcons.magnifyingGlass()),
         ),
         FlintUiField.text(
           placeholderText: 'Field (text with multiple suffix)',
@@ -45,13 +48,13 @@ class FieldScreen extends StatelessWidget {
                 size: .small,
                 style: (_) => context.themeData.buttonStyles.ghost,
                 onPressed: () {},
-                child: FlintUiIcon.search(),
+                child: FlintUiIcon(PhosphorIcons.magnifyingGlass()),
               ),
               FlintUiButton.square(
                 size: .small,
                 style: (_) => context.themeData.buttonStyles.ghost,
                 onPressed: () {},
-                child: FlintUiIcon.x(),
+                child: FlintUiIcon(PhosphorIcons.x()),
               ),
             ],
           ),
@@ -68,7 +71,7 @@ class FieldScreen extends StatelessWidget {
             size: .small,
             style: (_) => context.themeData.buttonStyles.ghost,
             onPressed: () {},
-            child: FlintUiIcon.clipboardPaste(),
+            child: FlintUiIcon(PhosphorIcons.clipboard()),
           ),
         ),
       ],

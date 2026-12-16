@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class BottomSheetScreen extends StatelessWidget {
   const BottomSheetScreen({super.key});
@@ -25,7 +26,7 @@ class BottomSheetScreen extends StatelessWidget {
               children: [
                 FlintUiField.text(
                   placeholderText: 'Dakpaneel#1124',
-                  prefix: FlintUiIcon.search(),
+                  prefix: FlintUiIcon(PhosphorIcons.magnifyingGlass()),
                 ),
                 FlintUiFlex.column(
                   children: List.generate(

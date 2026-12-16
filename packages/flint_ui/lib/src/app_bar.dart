@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:flutter/widgets.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class FlintUiAppBar extends StatelessWidget {
   const FlintUiAppBar({
@@ -46,7 +47,7 @@ class FlintUiAppBar extends StatelessWidget {
                       child: FlintUiButton.square(
                         style: (_) => context.themeData.buttonStyles.ghost,
                         onPressed: onGoBack,
-                        child: FlintUiIcon.chevronLeft(),
+                        child: FlintUiIcon(PhosphorIcons.caretLeft()),
                       ),
                     ),
                   ],
@@ -76,7 +77,7 @@ class FlintUiAppBar extends StatelessWidget {
                       child: FlintUiButton.square(
                         style: (_) => context.themeData.buttonStyles.ghost,
                         onPressed: onClose,
-                        child: FlintUiIcon.x(),
+                        child: FlintUiIcon(PhosphorIcons.x()),
                       ),
                     ),
                   ],

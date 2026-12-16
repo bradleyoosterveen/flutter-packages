@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 enum ScaffoldScreenVariant {
   a,
@@ -111,7 +112,7 @@ class ScaffoldScreen extends StatelessWidget {
               onPressed: () => setState(() => index = 0),
               child: FlintUiFlex.column(
                 children: [
-                  FlintUiIcon.house(),
+                  FlintUiIcon(PhosphorIcons.house()),
                   FlintUiText('Home'),
                 ],
               ),
@@ -121,7 +122,7 @@ class ScaffoldScreen extends StatelessWidget {
               onPressed: () => setState(() => index = 1),
               child: FlintUiFlex.column(
                 children: [
-                  FlintUiIcon.library(),
+                  FlintUiIcon(PhosphorIcons.books()),
                   FlintUiText('Library'),
                 ],
               ),
@@ -131,7 +132,7 @@ class ScaffoldScreen extends StatelessWidget {
               onPressed: () => setState(() => index = 2),
               child: FlintUiFlex.column(
                 children: [
-                  FlintUiIcon.search(),
+                  FlintUiIcon(PhosphorIcons.magnifyingGlass()),
                   FlintUiText('Search'),
                 ],
               ),
@@ -141,7 +142,7 @@ class ScaffoldScreen extends StatelessWidget {
               onPressed: () => setState(() => index = 3),
               child: FlintUiFlex.column(
                 children: [
-                  FlintUiIcon.user(),
+                  FlintUiIcon(PhosphorIcons.user()),
                   FlintUiText('Profile'),
                 ],
               ),

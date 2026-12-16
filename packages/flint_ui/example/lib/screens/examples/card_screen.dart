@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class CardScreen extends StatelessWidget {
   const CardScreen({super.key});
@@ -59,7 +60,8 @@ class CardScreen extends StatelessWidget {
                       return FlintUiFlex.row(
                         divider: FlintUiGap.row(context.themeData.spacing.xs),
                         children: [
-                          FlintUiIcon.circleInfo(
+                          FlintUiIcon(
+                            PhosphorIcons.info(),
                             style: (_) => context.themeData.iconStyles.fromTextStyle(textStyle),
                           ),
                           FlintUiText(
@@ -77,7 +79,8 @@ class CardScreen extends StatelessWidget {
                       return FlintUiFlex.row(
                         divider: FlintUiGap.row(context.themeData.spacing.xs),
                         children: [
-                          FlintUiIcon.circleInfo(
+                          FlintUiIcon(
+                            PhosphorIcons.info(),
                             style: (_) => context.themeData.iconStyles.fromTextStyle(textStyle),
                           ),
                           FlintUiText(
@@ -100,7 +103,7 @@ class CardScreen extends StatelessWidget {
                         ),
                         child: FlintUiFlex.row(
                           divider: FlintUiGap.row(context.themeData.spacing.xs),
-                          children: [FlintUiText('Yes'), FlintUiIcon.check()],
+                          children: [FlintUiText('Yes'), FlintUiIcon(PhosphorIcons.check())],
                         ),
                       ),
                       FlintUiButton.square(
@@ -110,7 +113,7 @@ class CardScreen extends StatelessWidget {
                           backgroundColor: FlintUiColors.orange.alpha10,
                           foregroundColor: FlintUiColors.orange,
                         ),
-                        child: FlintUiText('?'),
+                        child: FlintUiIcon(PhosphorIcons.questionMark()),
                       ),
                       FlintUiButton.square(
                         size: .small,
@@ -119,7 +122,7 @@ class CardScreen extends StatelessWidget {
                           backgroundColor: FlintUiColors.red.alpha10,
                           foregroundColor: FlintUiColors.red,
                         ),
-                        child: FlintUiIcon.x(),
+                        child: FlintUiIcon(PhosphorIcons.x()),
                       ),
                     ],
                   ),

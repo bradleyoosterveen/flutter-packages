@@ -1,5 +1,6 @@
 import 'package:flint_ui/flint_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class ButtonScreen extends StatefulWidget {
   const ButtonScreen({super.key});
@@ -72,7 +73,10 @@ class Buttons extends StatelessWidget {
         onPressed: () {},
         child: FlintUiFlex.row(
           mainAxisAlignment: .center,
-          children: [FlintUiText("Button (primary)"), FlintUiIcon.circleSlash()],
+          children: [
+            FlintUiText("Button (primary)"),
+            FlintUiIcon(PhosphorIcons.signIn()),
+          ],
         ),
       ),
       SingleChildScrollView(

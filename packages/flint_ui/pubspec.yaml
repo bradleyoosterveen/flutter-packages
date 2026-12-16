@@ -1,6 +1,7 @@
 name: flint_ui
 resolution: workspace
 version: 0.5.1
+publish_to: 'none'
 environment:
   sdk: ^3.13.0
 dependencies:
@@ -10,6 +11,10 @@ dependencies:
   flutter_animate: ^4.5.2
   material_ui: ^1.11.1
   collection: ^1.19.1
+  phosphor_flutter:
+    git:
+      url: https://github.com/subarnaPdl/phosphor_icons.git
+      ref: 514f0a883571c4453dbd6ee3041d1dcba4fb8fc7
 dev_dependencies:
   test: ^1.31.0
   build_runner: ^2.15.0
@@ -18,7 +23,6 @@ flutter:
   generate: true
   uses-material-design: false
   assets:
-  - assets/icons/
   - assets/fonts/
   fonts:
   - family: WorkSans
